@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polla Mundial</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; padding: 1.5rem; }
+  h1 { font-size: 20px; font-weight: 500; margin-bottom: 1.5rem; }
+  .stats-bar { display: flex; gap: 12px; margin-bottom: 1rem; }
+  .stat { background: #fff; border-radius: 10px; border: 0.5px solid #ddd; padding: 8px 14px; font-size: 12px; color: #666; }
+  .stat strong { font-size: 18px; color: #1a1a1a; display: block; font-weight: 500; }
+  input[type=text] { width: 100%; padding: 10px 14px; font-size: 15px; border: 0.5px solid #ccc; border-radius: 10px; outline: none; margin-bottom: 1rem; background: #fff; }
+  input[type=text]:focus { border-color: #1D9E75; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .team-card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color 0.15s; }
+  .team-card:hover { border-color: #aaa; }
+  .team-card.selected { border: 1.5px solid #1D9E75; }
+  .grupo-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .team-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .team-total { font-size: 12px; color: #777; }
+  .preview-panel { margin-top: 1.5rem; background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; }
+  .preview-label { font-size: 12px; color: #777; margin-bottom: 8px; }
+  .preview-text { font-family: 'Courier New', monospace; font-size: 13px; white-space: pre-wrap; color: #1a1a1a; line-height: 1.7; }
+  .copy-btn { margin-top: 12px; display: flex; align-items: center; gap: 10px; }
+  button { padding: 8px 16px; font-size: 13px; border: 0.5px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; }
+  button:hover { background: #f5f5f0; }
+  .copy-success { color: #1D9E75; font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+
+<h1>⚽ Polla del Mundial</h1>
+
+<div class="stats-bar">
+  <div class="stat"><strong>48</strong>equipos</div>
+  <div class="stat"><strong>15</strong>participantes</div>
+</div>
+
+<input type="text" id="search" placeholder="Buscar equipo..." oninput="filterTeams()" />
+
+<div class="team-grid" id="teamGrid"></div>
+
+<div class="preview-panel" id="previewPanel" style="display:none;">
+  <div class="preview-text" id="previewText"></div>
+  <div class="copy-btn">
+    <button onclick="copyMsg()">📋 Copiar</button>
+    <span class="copy-success" id="copyOk">✅ Copiado</span>
+  </div>
+</div>
+
+<script>
+const data = [
+  {grupo:"A",equipo:"México",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",1],["SALCEDO",1],["QUINCHE",3],["MARTIN",3]]},
+  {grupo:"A",equipo:"Sudáfrica",participantes:[["ARTUR/MARCE",5],["DOC/LUCHO",1],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",2],["QUINCHE",2],["MARTIN",7],["PABLITO",2]]},
+  {grupo:"A",equipo:"Corea del Sur",participantes:[["DOC/LUCHO",2],["SALCEDO",1]]},
+  {grupo:"A",equipo:"Chequia",participantes:[["DOC/LUCHO",3],["SALCEDO",1]]},
+  {grupo:"B",equipo:"Canadá",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",1],["SALCEDO",1]]},
+  {grupo:"B",equipo:"Qatar",participantes:[["DOC/LUCHO",1],["SALCEDO",1],["QUINCHE",1]]},
+  {grupo:"B",equipo:"Suiza",participantes:[["DOC/LUCHO",3],["NATALIA SEGOVIA",1],["SALCEDO",1],["QUINCHE",1],["YAYO",2]]},
+  {grupo:"B",equipo:"Bosnia",participantes:[["DOC/LUCHO",1],["SARI / CAMI G",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",2]]},
+  {grupo:"C",equipo:"Brasil",participantes:[["HUMBERT / CHECHO",16],["ARTUR/MARCE",25],["DOC/LUCHO",3],["NATALIA SEGOVIA",8],["SARI / CAMI G",6],["SEBAS / JUANES",10],["SALCEDO",13],["JOSUE / DIEGUITO / SOFI",5],["QUINCHE",10],["GEORGE B",5],["PABLITO",7],["YAYO",10],["NICO ROMERO",15]]},
+  {grupo:"C",equipo:"Marruecos",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1],["YAYO",3]]},
+  {grupo:"C",equipo:"Haití",participantes:[["DOC/LUCHO",3],["SARI / CAMI G",2],["JOSUE / DIEGUITO / SOFI",1],["QUINCHE",2],["MARTIN",5],["PABLITO",4]]},
+  {grupo:"C",equipo:"Escocia",participantes:[["DOC/LUCHO",3],["NATALIA SEGOVIA",1],["SALCEDO",1]]},
+  {grupo:"D",equipo:"EE.UU.",participantes:[["DOC/LUCHO",2],["NATALIA SEGOVIA",1],["SALCEDO",1],["YAYO",3]]},
+  {grupo:"D",equipo:"Paraguay",participantes:[["DOC/LUCHO",1],["SALCEDO",1],["QUINCHE",1]]},
+  {grupo:"D",equipo:"Australia",participantes:[["DOC/LUCHO",1],["SALCEDO",1],["QUINCHE",3]]},
+  {grupo:"D",equipo:"Turquía",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",1],["SALCEDO",1],["QUINCHE",2],["GEORGE B",2]]},
+  {grupo:"E",equipo:"Alemania",participantes:[["HUMBERT / CHECHO",15],["ARTUR/MARCE",20],["DOC/LUCHO",4],["NATALIA SEGOVIA",6],["SARI / CAMI G",7],["SEBAS / JUANES",15],["SALCEDO",7],["JOSUE / DIEGUITO / SOFI",10],["QUINCHE",4],["MARTIN",5],["GEORGE B",4],["PABLITO",7],["YAYO",9],["NICO ROMERO",10]]},
+  {grupo:"E",equipo:"Curazao",participantes:[["DOC/LUCHO",1],["JOSUE / DIEGUITO / SOFI",1],["QUINCHE",1],["PABLITO",4]]},
+  {grupo:"E",equipo:"Costa de Marfil",participantes:[["DOC/LUCHO",3],["SALCEDO",1]]},
+  {grupo:"E",equipo:"Ecuador",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",1],["SARI / CAMI G",5],["SALCEDO",1],["GEORGE B",2]]},
+  {grupo:"F",equipo:"Países Bajos",participantes:[["NATALIA SEGOVIA",4],["SARI / CAMI G",13],["SALCEDO",2],["JOSUE / DIEGUITO / SOFI",2],["MARTIN",15],["GEORGE B",8],["PABLITO",4],["YAYO",6]]},
+  {grupo:"F",equipo:"Japón",participantes:[["DOC/LUCHO",3],["NATALIA SEGOVIA",1],["SARI / CAMI G",5],["SALCEDO",1]]},
+  {grupo:"F",equipo:"Túnez",participantes:[["DOC/LUCHO",1],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1]]},
+  {grupo:"F",equipo:"Suecia",participantes:[["DOC/LUCHO",3],["NATALIA SEGOVIA",1],["SALCEDO",1],["QUINCHE",1],["YAYO",1]]},
+  {grupo:"G",equipo:"Bélgica",participantes:[["HUMBERT / CHECHO",2],["DOC/LUCHO",1],["NATALIA SEGOVIA",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",5],["GEORGE B",2],["YAYO",5],["NICO ROMERO",5]]},
+  {grupo:"G",equipo:"Egipto",participantes:[["DOC/LUCHO",1],["SALCEDO",1],["QUINCHE",1]]},
+  {grupo:"G",equipo:"Irán",participantes:[["DOC/LUCHO",2],["SALCEDO",1],["PABLITO",2],["YAYO",1]]},
+  {grupo:"G",equipo:"Nueva Zelanda",participantes:[["DOC/LUCHO",2],["SALCEDO",1],["QUINCHE",3]]},
+  {grupo:"H",equipo:"España",participantes:[["HUMBERT / CHECHO",20],["DOC/LUCHO",1],["NATALIA SEGOVIA",16],["SARI / CAMI G",12],["SEBAS / JUANES",50],["NAVARRO",25],["SALCEDO",13],["JOSUE / DIEGUITO / SOFI",8],["QUINCHE",18],["MARTIN",20],["GEORGE B",40],["PABLITO",20],["YAYO",16]]},
+  {grupo:"H",equipo:"Cabo Verde",participantes:[["DOC/LUCHO",3],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1]]},
+  {grupo:"H",equipo:"Arabia Saudita",participantes:[["DOC/LUCHO",5],["SARI / CAMI G",2],["SALCEDO",1]]},
+  {grupo:"H",equipo:"Uruguay",participantes:[["DOC/LUCHO",2],["NATALIA SEGOVIA",1],["SARI / CAMI G",5],["SALCEDO",4],["QUINCHE",5],["YAYO",2]]},
+  {grupo:"I",equipo:"Francia",participantes:[["HUMBERT / CHECHO",21],["ARTUR/MARCE",30],["DOC/LUCHO",5],["NATALIA SEGOVIA",15],["SARI / CAMI G",8],["SEBAS / JUANES",50],["JOSUE / DIEGUITO / SOFI",15],["QUINCHE",12],["MARTIN",20],["GEORGE B",8],["PABLITO",22],["YAYO",10],["NICO ROMERO",25]]},
+  {grupo:"I",equipo:"Senegal",participantes:[["DOC/LUCHO",3],["NATALIA SEGOVIA",1],["SALCEDO",1],["QUINCHE",1]]},
+  {grupo:"I",equipo:"Noruega",participantes:[["DOC/LUCHO",2],["NATALIA SEGOVIA",3],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",3],["GEORGE B",2],["YAYO",2]]},
+  {grupo:"I",equipo:"Iraq",participantes:[["DOC/LUCHO",3],["NAVARRO",50],["SALCEDO",1]]},
+  {grupo:"J",equipo:"Argentina",participantes:[["HUMBERT / CHECHO",20],["DOC/LUCHO",1],["NATALIA SEGOVIA",9],["SARI / CAMI G",7],["SEBAS / JUANES",15],["SALCEDO",13],["JOSUE / DIEGUITO / SOFI",10],["QUINCHE",10],["GEORGE B",10],["PABLITO",8],["YAYO",8],["NICO ROMERO",45]]},
+  {grupo:"J",equipo:"Argelia",participantes:[["DOC/LUCHO",4],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1],["YAYO",1]]},
+  {grupo:"J",equipo:"Austria",participantes:[["NATALIA SEGOVIA",1],["SALCEDO",1],["MARTIN",5]]},
+  {grupo:"J",equipo:"Jordania",participantes:[["DOC/LUCHO",3],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1],["QUINCHE",2],["PABLITO",3]]},
+  {grupo:"K",equipo:"Portugal",participantes:[["HUMBERT / CHECHO",1],["ARTUR/MARCE",20],["DOC/LUCHO",1],["NATALIA SEGOVIA",9],["SARI / CAMI G",6],["SEBAS / JUANES",50],["SALCEDO",4],["JOSUE / DIEGUITO / SOFI",10],["QUINCHE",2],["GEORGE B",8],["PABLITO",7],["YAYO",8]]},
+  {grupo:"K",equipo:"Colombia",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",2],["SARI / CAMI G",3],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1],["QUINCHE",2],["MARTIN",15],["GEORGE B",4],["YAYO",1]]},
+  {grupo:"K",equipo:"Uzbekistán",participantes:[["DOC/LUCHO",4],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",2],["QUINCHE",1]]},
+  {grupo:"K",equipo:"DR Congo",participantes:[["DOC/LUCHO",3],["SARI / CAMI G",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",3]]},
+  {grupo:"L",equipo:"Inglaterra",participantes:[["HUMBERT / CHECHO",5],["DOC/LUCHO",2],["NATALIA SEGOVIA",11],["SARI / CAMI G",8],["SEBAS / JUANES",10],["NAVARRO",25],["SALCEDO",4],["JOSUE / DIEGUITO / SOFI",10],["QUINCHE",12],["MARTIN",5],["GEORGE B",5],["PABLITO",10],["YAYO",10]]},
+  {grupo:"L",equipo:"Croacia",participantes:[["DOC/LUCHO",1],["NATALIA SEGOVIA",1],["SARI / CAMI G",5],["SALCEDO",4],["JOSUE / DIEGUITO / SOFI",3],["YAYO",2]]},
+  {grupo:"L",equipo:"Ghana",participantes:[["DOC/LUCHO",4],["SARI / CAMI G",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1]]},
+  {grupo:"L",equipo:"Panamá",participantes:[["DOC/LUCHO",2],["SALCEDO",1],["JOSUE / DIEGUITO / SOFI",1]]}
+];
+
+let selected = null;
+
+function buildMsg(item) {
+  const total = item.participantes.reduce((s, p) => s + p[1], 0);
+  let msg = `*${item.equipo}:*\n`;
+  item.participantes.forEach(([name, acc]) => { msg += `${name}: ${acc} acciones\n`; });
+  msg += `TOTAL: ${total} acciones`;
+  return msg;
+}
+
+function renderGrid(filter = '') {
+  const grid = document.getElementById('teamGrid');
+  const f = filter.toLowerCase();
+  grid.innerHTML = data
+    .filter(d => d.equipo.toLowerCase().includes(f))
+    .map(d => {
+      const total = d.participantes.reduce((s, p) => s + p[1], 0);
+      const sel = selected === d.equipo ? 'selected' : '';
+      return `<div class="team-card ${sel}" onclick="selectTeam('${d.equipo}')">
+        <div class="grupo-label">Grupo ${d.grupo}</div>
+        <div class="team-name">${d.equipo}</div>
+        <div class="team-total">${total} acciones · ${d.participantes.length} participantes</div>
+      </div>`;
+    }).join('');
+}
+
+function selectTeam(name) {
+  selected = name;
+  const item = data.find(d => d.equipo === name);
+  document.getElementById('previewText').textContent = buildMsg(item);
+  document.getElementById('previewPanel').style.display = 'block';
+  document.getElementById('copyOk').style.display = 'none';
+  renderGrid(document.getElementById('search').value);
+  document.getElementById('previewPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function filterTeams() {
+  renderGrid(document.getElementById('search').value);
+}
+
+function copyMsg() {
+  const txt = document.getElementById('previewText').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const ok = document.getElementById('copyOk');
+    ok.style.display = 'inline';
+    setTimeout(() => { ok.style.display = 'none'; }, 2000);
+  });
+}
+
+renderGrid();
+</script>
+</body>
+</html>
