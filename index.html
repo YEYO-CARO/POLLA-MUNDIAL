@@ -34,7 +34,7 @@
 
 <div class="stats-bar">
   <div class="stat"><strong>48</strong>equipos</div>
-  <div class="stat"><strong>16</strong>participantes</div>
+  <div class="stat"><strong>17</strong>participantes</div>
 </div>
 
 <input type="text" id="search" placeholder="Buscar equipo..." oninput="filterTeams()" />
@@ -50,54 +50,65 @@
 
 <script>
 const data = [
-  {grupo:"A",equipo:"México",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",3],["MARTIN",3],["JUAN CUENCA",5]]},
-  {grupo:"A",equipo:"Sudáfrica",participantes:[["ARTURO/MARCELA",5],["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",2],["DAVID QUINCHE",2],["MARTIN",7],["PABLO VARELA",2],["JUAN CUENCA",1]]},
-  {grupo:"A",equipo:"Corea del Sur",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"A",equipo:"Chequia",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+  {grupo:"A",equipo:"México",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DIANA BERNAL",3],["MARTIN",3],["JUAN CUENCA",5]]},
+  {grupo:"A",equipo:"Sudáfrica",participantes:[["ARTURO/MARCELA",5],["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",2],["DIANA BERNAL",2],["MARTIN",7],["PABLO VARELA",2],["JUAN CUENCA",1],["QUINCHE",27]]},
+  {grupo:"A",equipo:"Corea del Sur",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+  {grupo:"A",equipo:"Chequia",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+
   {grupo:"B",equipo:"Canadá",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"B",equipo:"Qatar",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["JUAN CUENCA",1]]},
-  {grupo:"B",equipo:"Suiza",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["SERGIO CARO",2],["JUAN CUENCA",1]]},
-  {grupo:"B",equipo:"Bosnia",participantes:[["SANTI/LUIS",1],["SARA / CAMI G",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",2],["JUAN CUENCA",1]]},
-  {grupo:"C",equipo:"Brasil",participantes:[["HUMBERTO / SERGIO HERNAN",16],["ARTURO/MARCELA",25],["SANTI/LUIS",3],["NATALIA SEGOVIA",8],["SARA / CAMI G",6],["SEBAS / JUANES",10],["CARLOS SALCEDO",13],["DANIEL / DIEGO / SOFI",5],["DAVID QUINCHE",10],["JORGE BULLA",5],["PABLO VARELA",7],["SERGIO CARO",10],["NICOLAS ROMERO",15],["JUAN CUENCA",10]]},
-  {grupo:"C",equipo:"Marruecos",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["SERGIO CARO",3],["JUAN CUENCA",10]]},
-  {grupo:"C",equipo:"Haití",participantes:[["SANTI/LUIS",3],["SARA / CAMI G",2],["DANIEL / DIEGO / SOFI",1],["DAVID QUINCHE",2],["MARTIN",5],["PABLO VARELA",4],["JUAN CUENCA",5]]},
-  {grupo:"C",equipo:"Escocia",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"D",equipo:"EE.UU.",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["SERGIO CARO",3],["JUAN CUENCA",3]]},
-  {grupo:"D",equipo:"Paraguay",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["JUAN CUENCA",5]]},
-  {grupo:"D",equipo:"Australia",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",3],["JUAN CUENCA",1]]},
-  {grupo:"D",equipo:"Turquía",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",2],["JORGE BULLA",2],["JUAN CUENCA",1]]},
-  {grupo:"E",equipo:"Alemania",participantes:[["HUMBERTO / SERGIO HERNAN",15],["ARTURO/MARCELA",20],["SANTI/LUIS",4],["NATALIA SEGOVIA",6],["SARA / CAMI G",7],["SEBAS / JUANES",15],["CARLOS SALCEDO",7],["DANIEL / DIEGO / SOFI",10],["DAVID QUINCHE",4],["MARTIN",5],["JORGE BULLA",4],["PABLO VARELA",7],["SERGIO CARO",9],["NICOLAS ROMERO",10],["JUAN CUENCA",15]]},
-  {grupo:"E",equipo:"Curazao",participantes:[["SANTI/LUIS",1],["DANIEL / DIEGO / SOFI",1],["DAVID QUINCHE",1],["PABLO VARELA",4],["JUAN CUENCA",5]]},
-  {grupo:"E",equipo:"Costa de Marfil",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"E",equipo:"Ecuador",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["SARA / CAMI G",5],["CARLOS SALCEDO",1],["JORGE BULLA",2],["JUAN CUENCA",5]]},
-  {grupo:"F",equipo:"Países Bajos",participantes:[["NATALIA SEGOVIA",4],["SARA / CAMI G",13],["CARLOS SALCEDO",2],["DANIEL / DIEGO / SOFI",2],["MARTIN",15],["JORGE BULLA",8],["PABLO VARELA",4],["SERGIO CARO",6],["JUAN CUENCA",5]]},
-  {grupo:"F",equipo:"Japón",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["SARA / CAMI G",5],["CARLOS SALCEDO",1],["JUAN CUENCA",10]]},
-  {grupo:"F",equipo:"Túnez",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["JUAN CUENCA",1]]},
-  {grupo:"F",equipo:"Suecia",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["SERGIO CARO",1],["JUAN CUENCA",1]]},
-  {grupo:"G",equipo:"Bélgica",participantes:[["HUMBERTO / SERGIO HERNAN",2],["SANTI/LUIS",1],["NATALIA SEGOVIA",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",5],["JORGE BULLA",2],["SERGIO CARO",5],["NICOLAS ROMERO",5],["JUAN CUENCA",1]]},
-  {grupo:"G",equipo:"Egipto",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["JUAN CUENCA",1]]},
-  {grupo:"G",equipo:"Irán",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["PABLO VARELA",2],["SERGIO CARO",1],["JUAN CUENCA",1]]},
-  {grupo:"G",equipo:"Nueva Zelanda",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["DAVID QUINCHE",3],["JUAN CUENCA",1]]},
-  {grupo:"H",equipo:"España",participantes:[["HUMBERTO / SERGIO HERNAN",20],["SANTI/LUIS",1],["NATALIA SEGOVIA",16],["SARA / CAMI G",12],["SEBAS / JUANES",50],["CAMILO NAVARRO",25],["CARLOS SALCEDO",13],["DANIEL / DIEGO / SOFI",8],["DAVID QUINCHE",18],["MARTIN",20],["JORGE BULLA",40],["PABLO VARELA",20],["SERGIO CARO",16],["JUAN CUENCA",20]]},
-  {grupo:"H",equipo:"Cabo Verde",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["JUAN CUENCA",1]]},
-  {grupo:"H",equipo:"Arabia Saudita",participantes:[["SANTI/LUIS",5],["SARA / CAMI G",2],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"H",equipo:"Uruguay",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",1],["SARA / CAMI G",5],["CARLOS SALCEDO",4],["DAVID QUINCHE",5],["SERGIO CARO",2],["JUAN CUENCA",6]]},
-  {grupo:"I",equipo:"Francia",participantes:[["HUMBERTO / SERGIO HERNAN",21],["ARTURO/MARCELA",30],["SANTI/LUIS",5],["NATALIA SEGOVIA",15],["SARA / CAMI G",8],["SEBAS / JUANES",50],["DANIEL / DIEGO / SOFI",15],["DAVID QUINCHE",12],["MARTIN",20],["JORGE BULLA",8],["PABLO VARELA",22],["SERGIO CARO",10],["NICOLAS ROMERO",25],["JUAN CUENCA",10]]},
-  {grupo:"I",equipo:"Senegal",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DAVID QUINCHE",1],["JUAN CUENCA",5]]},
-  {grupo:"I",equipo:"Noruega",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",3],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",3],["JORGE BULLA",2],["SERGIO CARO",2],["JUAN CUENCA",1]]},
-  {grupo:"I",equipo:"Iraq",participantes:[["SANTI/LUIS",3],["CAMILO NAVARRO",50],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
-  {grupo:"J",equipo:"Argentina",participantes:[["HUMBERTO / SERGIO HERNAN",20],["SANTI/LUIS",1],["NATALIA SEGOVIA",9],["SARA / CAMI G",7],["SEBAS / JUANES",15],["CARLOS SALCEDO",13],["DANIEL / DIEGO / SOFI",10],["DAVID QUINCHE",10],["JORGE BULLA",10],["PABLO VARELA",8],["SERGIO CARO",8],["NICOLAS ROMERO",45],["JUAN CUENCA",7]]},
-  {grupo:"J",equipo:"Argelia",participantes:[["SANTI/LUIS",4],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["SERGIO CARO",1],["JUAN CUENCA",1]]},
+  {grupo:"B",equipo:"Qatar",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["JUAN CUENCA",1]]},
+  {grupo:"B",equipo:"Suiza",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["SERGIO CARO",2],["JUAN CUENCA",1]]},
+  {grupo:"B",equipo:"Bosnia",participantes:[["SANTI/LUIS",1],["SARA/CAMI G",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",2],["JUAN CUENCA",1],["QUINCHE",3]]},
+
+  {grupo:"C",equipo:"Brasil",participantes:[["HUMBERTO/SERGIO H",16],["ARTURO/MARCELA",25],["SANTI/LUIS",3],["NATALIA SEGOVIA",8],["SARA/CAMI G",6],["SEBAS/JUANES",10],["CARLOS SALCEDO",13],["DANIEL/DIEGO/SOFI",5],["DIANA BERNAL",10],["JORGE BULLA",5],["PABLO VARELA",7],["SERGIO CARO",10],["NICOLAS ROMERO",15],["JUAN CUENCA",10]]},
+  {grupo:"C",equipo:"Marruecos",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["SERGIO CARO",3],["JUAN CUENCA",10]]},
+  {grupo:"C",equipo:"Haití",participantes:[["SANTI/LUIS",3],["SARA/CAMI G",2],["DANIEL/DIEGO/SOFI",1],["DIANA BERNAL",2],["MARTIN",5],["PABLO VARELA",4],["JUAN CUENCA",5],["QUINCHE",7]]},
+  {grupo:"C",equipo:"Escocia",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+
+  {grupo:"D",equipo:"EE.UU.",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["SERGIO CARO",3],["JUAN CUENCA",3]]},
+  {grupo:"D",equipo:"Paraguay",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["JUAN CUENCA",5],["QUINCHE",2]]},
+  {grupo:"D",equipo:"Australia",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["DIANA BERNAL",3],["JUAN CUENCA",1],["QUINCHE",2]]},
+  {grupo:"D",equipo:"Turquía",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DIANA BERNAL",2],["JORGE BULLA",2],["JUAN CUENCA",1]]},
+
+  {grupo:"E",equipo:"Alemania",participantes:[["HUMBERTO/SERGIO H",15],["ARTURO/MARCELA",20],["SANTI/LUIS",4],["NATALIA SEGOVIA",6],["SARA/CAMI G",7],["SEBAS/JUANES",15],["CARLOS SALCEDO",7],["DANIEL/DIEGO/SOFI",10],["DIANA BERNAL",4],["MARTIN",5],["JORGE BULLA",4],["PABLO VARELA",7],["SERGIO CARO",9],["NICOLAS ROMERO",10],["JUAN CUENCA",15]]},
+  {grupo:"E",equipo:"Curazao",participantes:[["SANTI/LUIS",3],["DANIEL/DIEGO/SOFI",1],["DIANA BERNAL",1],["PABLO VARELA",4],["JUAN CUENCA",5],["QUINCHE",17]]},
+  {grupo:"E",equipo:"Costa de Marfil",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+  {grupo:"E",equipo:"Ecuador",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["SARA/CAMI G",5],["CARLOS SALCEDO",1],["JORGE BULLA",2],["JUAN CUENCA",5]]},
+
+  {grupo:"F",equipo:"Países Bajos",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",4],["SARA/CAMI G",13],["CARLOS SALCEDO",2],["DANIEL/DIEGO/SOFI",2],["MARTIN",15],["JORGE BULLA",8],["PABLO VARELA",4],["SERGIO CARO",6],["JUAN CUENCA",5]]},
+  {grupo:"F",equipo:"Japón",participantes:[["NATALIA SEGOVIA",1],["SARA/CAMI G",5],["CARLOS SALCEDO",1],["JUAN CUENCA",10]]},
+  {grupo:"F",equipo:"Túnez",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["JUAN CUENCA",1],["QUINCHE",3]]},
+  {grupo:"F",equipo:"Suecia",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["SERGIO CARO",1],["JUAN CUENCA",1]]},
+
+  {grupo:"G",equipo:"Bélgica",participantes:[["HUMBERTO/SERGIO H",2],["SANTI/LUIS",1],["NATALIA SEGOVIA",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",5],["JORGE BULLA",2],["SERGIO CARO",5],["NICOLAS ROMERO",5],["JUAN CUENCA",1]]},
+  {grupo:"G",equipo:"Egipto",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["JUAN CUENCA",1],["QUINCHE",3]]},
+  {grupo:"G",equipo:"Irán",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["PABLO VARELA",2],["SERGIO CARO",1],["JUAN CUENCA",1],["QUINCHE",3]]},
+  {grupo:"G",equipo:"Nueva Zelanda",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["DIANA BERNAL",3],["JUAN CUENCA",1]]},
+
+  {grupo:"H",equipo:"España",participantes:[["HUMBERTO/SERGIO H",20],["SANTI/LUIS",5],["NATALIA SEGOVIA",16],["SARA/CAMI G",12],["SEBAS/JUANES",50],["CAMILO NAVARRO",25],["CARLOS SALCEDO",13],["DANIEL/DIEGO/SOFI",8],["DIANA BERNAL",18],["MARTIN",20],["JORGE BULLA",40],["PABLO VARELA",20],["SERGIO CARO",16],["JUAN CUENCA",20]]},
+  {grupo:"H",equipo:"Cabo Verde",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["JUAN CUENCA",1]]},
+  {grupo:"H",equipo:"Arabia Saudita",participantes:[["SANTI/LUIS",1],["SARA/CAMI G",2],["CARLOS SALCEDO",1],["JUAN CUENCA",1]]},
+  {grupo:"H",equipo:"Uruguay",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",1],["SARA/CAMI G",5],["CARLOS SALCEDO",4],["DIANA BERNAL",5],["SERGIO CARO",2],["JUAN CUENCA",6],["QUINCHE",4]]},
+
+  {grupo:"I",equipo:"Francia",participantes:[["HUMBERTO/SERGIO H",21],["ARTURO/MARCELA",30],["SANTI/LUIS",5],["NATALIA SEGOVIA",15],["SARA/CAMI G",8],["SEBAS/JUANES",50],["DANIEL/DIEGO/SOFI",15],["DIANA BERNAL",12],["MARTIN",20],["JORGE BULLA",8],["PABLO VARELA",22],["SERGIO CARO",10],["NICOLAS ROMERO",25],["JUAN CUENCA",10],["QUINCHE",10]]},
+  {grupo:"I",equipo:"Senegal",participantes:[["SANTI/LUIS",3],["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["DIANA BERNAL",1],["JUAN CUENCA",5]]},
+  {grupo:"I",equipo:"Noruega",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",3],["JORGE BULLA",2],["SERGIO CARO",2],["JUAN CUENCA",1],["QUINCHE",14]]},
+  {grupo:"I",equipo:"Iraq",participantes:[["SANTI/LUIS",3],["CAMILO NAVARRO",50],["CARLOS SALCEDO",1],["JUAN CUENCA",1],["QUINCHE",5]]},
+
+  {grupo:"J",equipo:"Argentina",participantes:[["HUMBERTO/SERGIO H",20],["SANTI/LUIS",4],["NATALIA SEGOVIA",9],["SARA/CAMI G",7],["SEBAS/JUANES",15],["CARLOS SALCEDO",13],["DANIEL/DIEGO/SOFI",10],["DIANA BERNAL",10],["JORGE BULLA",10],["PABLO VARELA",8],["SERGIO CARO",8],["NICOLAS ROMERO",45],["JUAN CUENCA",7]]},
+  {grupo:"J",equipo:"Argelia",participantes:[["SANTI/LUIS",1],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["SERGIO CARO",1],["JUAN CUENCA",1]]},
   {grupo:"J",equipo:"Austria",participantes:[["NATALIA SEGOVIA",1],["CARLOS SALCEDO",1],["MARTIN",5],["JUAN CUENCA",1]]},
-  {grupo:"J",equipo:"Jordania",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["DAVID QUINCHE",2],["PABLO VARELA",3],["JUAN CUENCA",1]]},
-  {grupo:"K",equipo:"Portugal",participantes:[["HUMBERTO / SERGIO HERNAN",1],["ARTURO/MARCELA",20],["SANTI/LUIS",1],["NATALIA SEGOVIA",9],["SARA / CAMI G",6],["SEBAS / JUANES",50],["CARLOS SALCEDO",4],["DANIEL / DIEGO / SOFI",10],["DAVID QUINCHE",2],["JORGE BULLA",8],["PABLO VARELA",7],["SERGIO CARO",8],["JUAN CUENCA",15]]},
-  {grupo:"K",equipo:"Colombia",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",2],["SARA / CAMI G",3],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["DAVID QUINCHE",2],["MARTIN",15],["JORGE BULLA",4],["SERGIO CARO",1],["JUAN CUENCA",20]]},
-  {grupo:"K",equipo:"Uzbekistán",participantes:[["SANTI/LUIS",4],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",2],["DAVID QUINCHE",1],["JUAN CUENCA",1]]},
-  {grupo:"K",equipo:"DR Congo",participantes:[["SANTI/LUIS",3],["SARA / CAMI G",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",3],["JUAN CUENCA",1]]},
-  {grupo:"L",equipo:"Inglaterra",participantes:[["HUMBERTO / SERGIO HERNAN",5],["SANTI/LUIS",2],["NATALIA SEGOVIA",11],["SARA / CAMI G",8],["SEBAS / JUANES",10],["CAMILO NAVARRO",25],["CARLOS SALCEDO",4],["DANIEL / DIEGO / SOFI",10],["DAVID QUINCHE",12],["MARTIN",5],["JORGE BULLA",5],["PABLO VARELA",10],["SERGIO CARO",10],["JUAN CUENCA",10]]},
-  {grupo:"L",equipo:"Croacia",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",1],["SARA / CAMI G",5],["CARLOS SALCEDO",4],["DANIEL / DIEGO / SOFI",3],["SERGIO CARO",2],["JUAN CUENCA",1]]},
-  {grupo:"L",equipo:"Ghana",participantes:[["SANTI/LUIS",4],["SARA / CAMI G",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["JUAN CUENCA",1]]},
-  {grupo:"L",equipo:"Panamá",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["DANIEL / DIEGO / SOFI",1],["JUAN CUENCA",1]]}
+  {grupo:"J",equipo:"Jordania",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["DIANA BERNAL",2],["PABLO VARELA",3],["JUAN CUENCA",1]]},
+
+  {grupo:"K",equipo:"Portugal",participantes:[["HUMBERTO/SERGIO H",1],["ARTURO/MARCELA",20],["SANTI/LUIS",4],["NATALIA SEGOVIA",9],["SARA/CAMI G",6],["SEBAS/JUANES",50],["CARLOS SALCEDO",4],["DANIEL/DIEGO/SOFI",10],["DIANA BERNAL",2],["JORGE BULLA",8],["PABLO VARELA",7],["SERGIO CARO",8],["JUAN CUENCA",15]]},
+  {grupo:"K",equipo:"Colombia",participantes:[["SANTI/LUIS",1],["NATALIA SEGOVIA",2],["SARA/CAMI G",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["DIANA BERNAL",2],["MARTIN",15],["JORGE BULLA",4],["SERGIO CARO",1],["JUAN CUENCA",20]]},
+  {grupo:"K",equipo:"Uzbekistán",participantes:[["SANTI/LUIS",3],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",2],["DIANA BERNAL",1],["JUAN CUENCA",1]]},
+  {grupo:"K",equipo:"DR Congo",participantes:[["SANTI/LUIS",1],["SARA/CAMI G",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",3],["JUAN CUENCA",1]]},
+
+  {grupo:"L",equipo:"Inglaterra",participantes:[["HUMBERTO/SERGIO H",5],["SANTI/LUIS",4],["NATALIA SEGOVIA",11],["SARA/CAMI G",8],["SEBAS/JUANES",10],["CAMILO NAVARRO",25],["CARLOS SALCEDO",4],["DANIEL/DIEGO/SOFI",10],["DIANA BERNAL",12],["MARTIN",5],["JORGE BULLA",5],["PABLO VARELA",10],["SERGIO CARO",10],["JUAN CUENCA",10]]},
+  {grupo:"L",equipo:"Croacia",participantes:[["SANTI/LUIS",2],["NATALIA SEGOVIA",1],["SARA/CAMI G",5],["CARLOS SALCEDO",4],["DANIEL/DIEGO/SOFI",3],["SERGIO CARO",2],["JUAN CUENCA",1]]},
+  {grupo:"L",equipo:"Ghana",participantes:[["SANTI/LUIS",1],["SARA/CAMI G",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["JUAN CUENCA",1]]},
+  {grupo:"L",equipo:"Panamá",participantes:[["SANTI/LUIS",2],["CARLOS SALCEDO",1],["DANIEL/DIEGO/SOFI",1],["JUAN CUENCA",1]]}
 ];
 
 let selected = null;
